@@ -66,29 +66,26 @@ body.locked{overflow:hidden;height:100vh;height:100dvh}
   transition:transform .85s cubic-bezier(.4,.1,.2,1), opacity .3s .55s;opacity:1}
 #flyingStamp .in{width:100%;height:100%;border-radius:3px;border:1px solid #e0cfae;background:#fdf8ee}
 
-/* password card */
-#pwdCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;width:min(86%,320px);
-  background:rgba(255,252,245,.97);border:1px solid rgba(201,162,77,.55);border-radius:16px;
-  padding:26px 22px 22px;text-align:center;box-shadow:0 22px 50px rgba(90,70,50,.22);
-  transition:opacity .55s ease, transform .55s ease}
-#pwdCard.gone{opacity:0;transform:translate(-50%,-50%) scale(.94);pointer-events:none}
-#pwdCard .lk{width:42px;height:42px;margin:0 auto 12px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#a3283a,#7a1624);display:flex;align-items:center;justify-content:center}
-#pwdCard h3{margin:0 0 4px;font-family:'Aref',serif;font-weight:700;direction:rtl;font-size:29px;
-  color:#5a4230;line-height:1.5}
-#pwdCard p{margin:0 0 16px;font-family:'Cairo',sans-serif;font-size:11.5px;color:#9b8570;direction:rtl}
-#pwdIn{width:100%;border:0;border-bottom:1.5px solid #dcc8a3;background:transparent;padding:10px 6px;
-  font-family:'Aref',serif;font-size:22px;text-align:center;color:#5a4230;direction:rtl;outline:none;
-  border-radius:0}
-#pwdIn:focus{border-bottom-color:#c9a24d}
-#pwdBtn{margin-top:18px;width:100%;border:0;border-radius:999px;padding:12px 0;
-  font-family:'Cairo',sans-serif;font-size:15px;font-weight:600;color:#fff2e4;cursor:pointer;
-  background:linear-gradient(180deg,#a3283a,#7a1624);box-shadow:0 10px 22px rgba(122,22,36,.28)}
-#pwdBtn:active{transform:scale(.98)}
-#pwdMsg{margin-top:12px;font-family:'Cairo',sans-serif;font-size:11.5px;color:#b07a86;
-  direction:rtl;min-height:18px;transition:opacity .3s}
+/* password block, above the envelope */
+#pwdBlock{position:relative;z-index:6;width:min(86%,320px);margin:10px auto 0;text-align:center;
+  transition:opacity .5s ease, transform .5s ease}
+#pwdBlock.gone{opacity:0;transform:translateY(-10px);pointer-events:none}
+#pwdBlock h3{margin:0;font-family:'Aref',serif;font-weight:700;direction:rtl;font-size:23px;
+  color:#5f4a37;line-height:1.5}
+#pwdBlock p{margin:0 0 9px;font-family:'Cairo',sans-serif;font-size:10.5px;color:#a08a72;direction:rtl}
+#pwdRow{display:flex;align-items:center;gap:8px}
+#pwdIn{flex:1;min-width:0;border:1px solid #ddcaa6;background:rgba(255,253,247,.8);padding:9px 10px;
+  font-family:'Aref',serif;font-size:19px;text-align:center;color:#5a4230;direction:rtl;outline:none;
+  border-radius:11px;box-shadow:inset 0 1px 3px rgba(120,95,70,.06)}
+#pwdIn::placeholder{color:#cbb79c;letter-spacing:2px}
+#pwdIn:focus{border-color:#c9a24d;background:#fffdf8}
+#pwdBtn{border:0;border-radius:999px;padding:10px 18px;font-family:'Cairo',sans-serif;font-size:13px;
+  font-weight:600;color:#fff2e4;cursor:pointer;background:linear-gradient(180deg,#a3283a,#7a1624);
+  box-shadow:0 8px 18px rgba(122,22,36,.24);white-space:nowrap}
+#pwdBtn:active{transform:scale(.97)}
+#pwdMsg{margin-top:7px;font-family:'Cairo',sans-serif;font-size:11px;color:#b07a86;
+  direction:rtl;min-height:15px}
 #stampRow,#gateHint{transition:opacity .6s ease}
-.lockedIn{opacity:0;pointer-events:none}
 
 /* gate card */
 #gcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) scale(.92);z-index:8;
@@ -271,23 +268,24 @@ footer .d{margin-top:14px;font-size:10px;letter-spacing:.4em;color:#c9a98a}
     <div class="paper"></div>
     <div class="grain"></div>
     <div class="hdr">A letter for Maioshaty<small>stamp it · seal it · send it</small></div>
+
+    <div id="pwdBlock">
+      <h3>قولي لي بحبك</h3>
+      <p>اكتبي الكلمة وهيفتح الظرف لوحده</p>
+      <div id="pwdRow">
+        <input id="pwdIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+               spellcheck="false" inputmode="text" aria-label="password" placeholder="·····">
+        <button id="pwdBtn" type="button">افتحي</button>
+      </div>
+      <div id="pwdMsg"></div>
+    </div>
     <div id="gateStage">
       <svg viewBox="0 0 390 660" preserveAspectRatio="xMidYMid meet" id="letterArt" aria-hidden="true"></svg>
     </div>
-    <div id="stampRow" class="lockedIn" role="group" aria-label="Choose your stamp"></div>
-    <div id="gateHint" class="lockedIn">اختاري الطابع</div>
+    <div id="stampRow" role="group" aria-label="Choose your stamp"></div>
+    <div id="gateHint">الطابع اختياري 🤍</div>
 
-    <div id="pwdCard">
-      <div class="lk"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <rect x="5" y="10.5" width="14" height="9.5" rx="2.2" fill="#f4dbcb"/>
-        <path d="M8.4 10.5V8.2a3.6 3.6 0 017.2 0v2.3" fill="none" stroke="#f4dbcb" stroke-width="1.9"/></svg></div>
-      <h3>قولي لي بحبك</h3>
-      <p>اكتبي الكلمة اللي هتفتح الرسالة</p>
-      <input id="pwdIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-             inputmode="text" aria-label="password" placeholder="·······">
-      <button id="pwdBtn" type="button">افتحي</button>
-      <div id="pwdMsg"></div>
-    </div>
+
 
     <div id="gcard" aria-live="polite">
       <div class="bar"><i></i><i></i><i></i></div>
@@ -570,36 +568,48 @@ function normAr(x){
     .toLowerCase();
 }
 function initPassword(){
-  var inp=$('pwdIn'), btn=$('pwdBtn'), msg=$('pwdMsg'), card=$('pwdCard');
-  var tries=0;
+  var inp=$('pwdIn'), btn=$('pwdBtn'), msg=$('pwdMsg'), block=$('pwdBlock');
+  var tries=0, done=false;
   var gentle=[
     'مش دي الكلمة 🤍 جرّبي تاني',
-    'قربنا… فكّر تاني 🤍',
+    'قربنا… فكّري تاني 🤍',
     'الكلمة أهون من كده بكتير 🤍'
   ];
-  function openIt(){
-    card.classList.add('gone');
-    setTimeout(function(){ card.style.display='none'; },620);
-    $('stampRow').classList.remove('lockedIn');
-    $('gateHint').classList.remove('lockedIn');
-    $('gateHint').textContent='اختاري الطابع';
-    setTimeout(function(){ try{ inp.blur(); }catch(e){} },200);
+  function pass(){
+    if(done) return;
+    done=true;
+    msg.style.color='#7a9a72'; msg.textContent='🤍';
+    block.classList.add('gone');
+    setTimeout(function(){ block.style.display='none'; },560);
+    $('gateHint').textContent='بتتقفل… وبتتبعت';
+    /* if she never picked a stamp, put a default one on the envelope */
+    if(chosen<0){
+      chosen=2;
+      var g=$('envStamp');
+      g.setAttribute('opacity','1');
+      g.setAttribute('transform','translate('+(ENV.x+ENV.w-38)+','+(ENV.y+36)+')');
+      g.innerHTML='<rect x="-22" y="-26" width="44" height="52" rx="2" fill="#fdf7ea" stroke="#d7c2a0"/>'+
+        '<rect x="-18" y="-22" width="36" height="44" fill="'+STAMPS[2][1]+'"/>'+
+        flower(0,0,12,[STAMPS[2][0],'#fff0f2','#e8c76a'],6,0,1);
+    }
+    setTimeout(function(){
+      sealIt();
+      /* the password tap is the gesture: start the song straight away */
+      setTimeout(function(){
+        if(!ticking && !unlocked) startGate();
+      }, 2000);
+    }, 420);
   }
   function check(){
     var v=normAr(inp.value);
     if(!v){ msg.textContent='اكتبي الكلمة الأول 🤍'; return; }
-    if(v==='بحبك'||v==='احبك'||v.indexOf('بحبك')>=0){
-      msg.style.color='#7a9a72'; msg.textContent='🤍';
-      openIt(); return;
-    }
+    if(v==='بحبك'||v==='احبك'||v.indexOf('بحبك')>=0){ pass(); return; }
     msg.style.color='#b07a86';
     msg.textContent=gentle[Math.min(tries,gentle.length-1)];
     tries++;
     inp.value='';
-    card.animate([{transform:'translate(-50%,-50%) translateX(-6px)'},
-                  {transform:'translate(-50%,-50%) translateX(6px)'},
-                  {transform:'translate(-50%,-50%)'}],{duration:320,easing:'ease-in-out'});
-    setTimeout(function(){ inp.focus(); },80);
+    block.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],
+                  {duration:320,easing:'ease-in-out'});
   }
   btn.addEventListener('click',check);
   inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check(); } });
@@ -648,6 +658,7 @@ function pickStamp(i,btn){
 function sealIt(){
   if(sealed) return;
   sealed=true;
+  $('gateHint').textContent='بتتقفل… وبتتبعت';
   var env=$('envG');
   env.style.pointerEvents='none';
   $('gateHint').textContent='بتتقفل… وبتتبعت';
