@@ -862,37 +862,53 @@ function startCounter(){
 }
 
 /* ---------------- proposal ---------------- */
-var dodges=0, settled=false;
+var yesMoves=0, yesSettled=false, noDodges=0, lastMove=0;
+var YES_TOUR=[[62,'12px'],[36,'122px'],[66,'94px'],[34,'34px']];
+var NO_SPOTS=[[6,'118px'],[64,'42px'],[16,'150px'],[70,'96px'],[40,'160px']];
+
 function initProposal(){
   var row=$('btnRow'), no=$('noBtn'), yes=$('yesBtn');
-  var spots=[[6,120],[58,44],[16,150],[64,96]];
-  function dodge(){
-    if(settled||dodges>=4) return;
-    var sp=spots[dodges%spots.length];
-    no.style.left=sp[0]+'%'; no.style.top=sp[1]+'px';
-    no.style.transform='translateX(-50%)';
-    dodges++;
-    if(dodges>=4){ settle(); }
+  var now=function(){ return Date.now(); };
+
+  function moveYes(){
+    if(yesSettled) return;
+    if(now()-lastMove<380) return;
+    lastMove=now();
+    var sp=YES_TOUR[yesMoves%YES_TOUR.length];
+    yes.style.left=sp[0]+'%'; yes.style.top=sp[1];
+    yesMoves++;
+    if(yesMoves>=YES_TOUR.length) settleYes();
   }
-  function settle(){
-    settled=true;
-    no.style.left='50%'; no.style.top='118px';
-    no.style.transform='translateX(-50%)';
-    no.style.opacity='.55';
+  function settleYes(){
+    yesSettled=true;
+    yes.style.left='50%'; yes.style.top='14px';
+    yes.style.boxShadow='0 14px 38px rgba(201,43,86,.62)';
     $('settle').classList.add('on');
   }
+  function dodgeNo(){
+    if(now()-lastMove<260) return;
+    lastMove=now();
+    var sp=NO_SPOTS[noDodges%NO_SPOTS.length];
+    no.style.left=sp[0]+'%'; no.style.top=sp[1];
+    noDodges++;
+  }
+
   row.addEventListener('pointermove',function(e){
-    if(settled) return;
-    var r=no.getBoundingClientRect();
-    var cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var dx=e.clientX-cx, dy=e.clientY-cy;
-    if(Math.sqrt(dx*dx+dy*dy)<118) dodge();
+    var r1=yes.getBoundingClientRect(), r2=no.getBoundingClientRect();
+    var d1=Math.hypot(e.clientX-(r1.left+r1.width/2), e.clientY-(r1.top+r1.height/2));
+    var d2=Math.hypot(e.clientX-(r2.left+r2.width/2), e.clientY-(r2.top+r2.height/2));
+    if(d2<110 && d2<=d1) dodgeNo();
+    else if(d1<110) moveYes();
   },{passive:true});
-  no.addEventListener('pointerdown',function(e){ e.preventDefault(); dodge(); });
-  no.addEventListener('click',function(e){ e.preventDefault(); dodge(); });
-  yes.addEventListener('click',function(){ yesNow(); });
+
+  no.addEventListener('pointerdown',function(e){ e.preventDefault(); dodgeNo(); });
+  no.addEventListener('click',function(e){ e.preventDefault(); dodgeNo(); });
+  yes.addEventListener('pointerdown',function(e){ if(!yesSettled){ e.preventDefault(); moveYes(); } });
+  yes.addEventListener('click',function(e){
+    if(yesSettled){ e.preventDefault(); yesNow(); }
+    else { e.preventDefault(); moveYes(); }
+  });
 }
-var yesDone=false;
 function yesNow(){
   if(yesDone) return;
   yesDone=true;
