@@ -435,15 +435,17 @@ function buildLetter(){
 
   /* ---- garden row rising from the bottom edge ---- */
   s+='<g filter="url(#wc)">';
-  var stems=[[40,640,40,592],[128,640,86,548],[168,640,168,566],[206,640,206,612],
-             [288,640,288,606],[356,640,356,612],[16,648,16,640],[380,648,380,648]];
+  var stems=[[40,636,40,564],[128,636,86,518],[168,636,168,536],[206,636,206,582],
+             [288,636,288,576],[356,636,356,582],[16,640,12,610],[380,640,382,608],
+             [372,506,372,474],[26,504,26,474]];
   stems.forEach(function(st,i){
     s+=stemP(st[0],st[1],(st[0]+st[2])/2+8, (st[1]+st[3])/2, st[2], st[3]+8, 2.6, '#8fae8b');
     s+=leafP((st[0]+st[2])/2+6, (st[1]+st[3])/2+16, 28, -30+i*7, '#9dbb98', .5);
   });
-  var blooms=[[40,588,29,'rose'],[86,542,21,'blush'],[128,612,25,'peach'],[168,560,19,'white'],
-              [206,606,27,'rose'],[246,552,21,'blush'],[288,600,23,'peach'],[326,556,19,'rose'],
-              [356,606,25,'blush'],[12,634,22,'peach'],[382,632,21,'rose'],[250,630,20,'white']];
+  var blooms=[[40,560,29,'rose'],[86,514,21,'blush'],[128,584,25,'peach'],[168,532,19,'white'],
+              [206,578,27,'rose'],[246,524,21,'blush'],[288,572,23,'peach'],[326,528,19,'rose'],
+              [356,578,25,'blush'],[12,606,22,'peach'],[382,604,21,'rose'],[250,602,20,'white'],
+              [372,470,17,'blush'],[348,432,14,'peach'],[26,470,16,'rose']];
   blooms.forEach(function(b,i){
     var c=b[3];
     if(c==='rose')       s+=rose(b[0],b[1],b[2],'#d98a99','#c96b7a','#a84f60',i*14,.92);
@@ -455,13 +457,13 @@ function buildLetter(){
 
   /* ---- mailbox ---- */
   s+='<g id="mailbox">'+
-     '<rect x="78" y="228" width="17" height="204" rx="3" fill="#9a7b58"/>'+
-     '<rect x="78" y="228" width="6" height="204" rx="3" fill="#b39070" opacity=".55"/>'+
-     '<path d="M30 132 C 30 122 40 116 62 116 h42 c 22 0 32 6 32 16 v68 a14 14 0 0 1 -14 14 h-108 a14 14 0 0 1 -14 -14 z" fill="#a7b9ab" stroke="#83998b" stroke-width="1.2"/>'+
-     '<path d="M30 132 C 30 122 40 116 62 116 h42 c 22 0 32 6 32 16 v12 h-106 v-12 z" fill="#bccdbd"/>'+
-     '<rect x="20" y="160" width="142" height="11" rx="5.5" fill="#3d4d44"/>'+
-     '<rect x="20" y="160" width="142" height="3.5" rx="2" fill="#61756a"/>'+
-     '<g id="flag" transform="translate(150,150)"><rect x="0" y="-34" width="5" height="38" fill="#8e6b47" rx="2"/>'+
+     '<rect x="86" y="234" width="17" height="198" rx="3" fill="#9a7b58"/>'+
+     '<rect x="86" y="234" width="6" height="198" rx="3" fill="#b39070" opacity=".55"/>'+
+     '<path d="M30 234 L30 186 Q30 140 76 140 L124 140 Q170 140 170 186 L170 234 Z" fill="#a7b9ab" stroke="#83998b" stroke-width="1.3"/>'+
+     '<path d="M30 178 Q30 140 76 140 L124 140 Q170 140 170 178 Z" fill="#bccdbd"/>'+
+     '<rect x="42" y="176" width="104" height="10" rx="5" fill="#3d4d44"/>'+
+     '<rect x="42" y="176" width="104" height="3" rx="1.5" fill="#61756a"/>'+
+     '<path d="M56 140 L56 234" stroke="#93a99a" stroke-width="1.1" opacity=".8"/><ellipse cx="100" cy="238" rx="72" ry="7" fill="#6b5b4a" opacity=".1"/><g id="flag" transform="translate(168,168)"><rect x="0" y="-34" width="5" height="38" fill="#8e6b47" rx="2"/>'+
      '<path d="M5 -34 h26 v15 h-26 z" fill="#c0403a"/></g>'+
      '</g>';
   /* roses on the mailbox + post */
@@ -482,7 +484,7 @@ function buildLetter(){
        '<path d="M'+E.x+' '+(E.y+E.h)+' L'+cx+' '+fy+' L'+(E.x+E.w)+' '+(E.y+E.h)+' Z" fill="#f1e2c4"/>'+
        '<path d="M'+E.x+' '+(E.y+E.h)+' L'+cx+' '+fy+' L'+(E.x+E.w)+' '+(E.y+E.h)+'" fill="none" stroke="#dcc9a4" stroke-width=".9"/>'+
        '<g id="flap" style="transform-origin:'+cx+'px '+E.y+'px">'+
-         '<path d="M'+E.x+' '+E.y+' L'+(E.x+E.w)+' '+E.y+' L'+cx+' '+(E.y-E.h*0.42)+' Z" fill="#efe0bf" stroke="#d9c5a0" stroke-width="1"/>'+
+         '<path d="M'+E.x+' '+E.y+' L'+(E.x+E.w)+' '+E.y+' L'+cx+' '+(E.y-E.h*0.42)+' Z" fill="#e7d3a8" stroke="#cdb78e" stroke-width="1.1"/>'+
        '</g>'+
        '<g id="waxSeal" opacity="0" transform="translate('+cx+','+fy+')">'+
          '<circle r="19" fill="#8b1d2c"/><circle r="15" fill="#a3283a"/>'+
@@ -562,9 +564,9 @@ function sealIt(){
   env.style.pointerEvents='none';
   $('gateHint').textContent='بتتقفل… وبتتبعت';
   var flap=$('flap');
-  flap.style.transition='transform .55s ease';
-  flap.style.transformOrigin='195px 150px';
-  flap.style.transform='scaleY(-.92)';
+  flap.style.transition='opacity .45s ease, transform .45s ease';
+  flap.style.transformOrigin='50% 100%';
+  flap.style.opacity='0';
   setTimeout(function(){
     var w=$('waxSeal');
     w.style.transition='transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s';
