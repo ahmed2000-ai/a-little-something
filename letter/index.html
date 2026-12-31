@@ -34,7 +34,7 @@ body{
   color:var(--ink);
   overflow-x:hidden;
 }
-body.locked{overflow:hidden;height:100dvh}
+body.locked{overflow:hidden;height:100vh;height:100dvh}
 #app{position:relative;max-width:480px;margin:0 auto;min-height:100dvh;background:var(--velvet3);
   box-shadow:0 0 80px rgba(0,0,0,.7);overflow:hidden}
 
@@ -595,6 +595,9 @@ function ensureAudio(){
   audio=new Audio('../song.m4a');
   audio.loop=true; audio.preload='auto'; audio.volume=0.55;
   audio.setAttribute('playsinline','');
+  audio.id='song';
+  audio.setAttribute('data-song','1');
+  document.body.appendChild(audio);
   return audio;
 }
 
@@ -639,7 +642,29 @@ function unlock(){
     setTimeout(function(){ $('gate').style.display='none'; },1000);
     startCounter();
     setTimeout(revealAll,80);
+    showMute();
   },320);
+}
+
+function showMute(){
+  if(document.getElementById('muteBtn')) return;
+  var b=document.createElement('button');
+  b.id='muteBtn';
+  b.type='button';
+  b.setAttribute('aria-label','Mute the music');
+  b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">'+
+    '<path d="M4 9.4h3.1L12 5.1v13.8l-4.9-4.3H4z" fill="currentColor"/>'+
+    '<path d="M15.1 9.2a4.2 4.2 0 010 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'+
+    '<path d="M17.7 6.7a7.6 7.6 0 010 10.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  b.style.cssText='position:fixed;top:14px;right:14px;z-index:55;width:38px;height:38px;border-radius:50%;'+
+    'border:1px solid rgba(255,255,255,.28);background:rgba(20,4,10,.42);color:#f3e2c9;display:flex;'+
+    'align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)';
+  b.addEventListener('click',function(){
+    if(!audio) return;
+    if(audio.paused){ audio.play().catch(function(){}); b.style.opacity='1'; b.setAttribute('aria-label','Mute the music'); }
+    else { audio.pause(); b.style.opacity='.55'; b.setAttribute('aria-label','Turn the music back on'); }
+  });
+  document.body.appendChild(b);
 }
 
 /* ---------------- page build ---------------- */
