@@ -138,7 +138,7 @@ section{position:relative;z-index:2;padding:64px 26px}
 /* tree */
 #treeSec{padding-bottom:36px}
 .treeWrap{position:relative;width:100%;max-width:400px;margin:6px auto 0}
-.treeWrap svg{width:100%;height:auto;display:block;overflow:visible}
+.treeWrap svg{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation}
 .gift{cursor:pointer;transition:transform .25s ease;outline:none}
 .gift:focus,.gift:focus-visible,#bigGift:focus{outline:none}
 .gift.open .body{filter:none}
@@ -153,6 +153,13 @@ section{position:relative;z-index:2;padding:64px 26px}
 .gl{font-family:'Aref',serif;direction:rtl;text-align:center;font-size:24px;color:#ffe4bd;
   opacity:0;transform:translateY(10px) scale(.96);transition:opacity .6s, transform .6s;line-height:1.6}
 .gl.on{opacity:1;transform:none}
+.gtag{position:fixed;z-index:50;transform:translate(-50%,-100%);pointer-events:none;
+  font-family:'Aref',serif;direction:rtl;font-size:22px;color:#3a2418;background:rgba(255,246,230,.97);
+  border:1px solid rgba(201,162,77,.75);border-radius:14px;padding:7px 16px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);animation:gtin .4s cubic-bezier(.2,1.3,.4,1) both;
+  transition:opacity .5s, transform .5s}
+.gtag.out{opacity:0;transform:translate(-50%,-140%)}
+@keyframes gtin{from{opacity:0;transform:translate(-50%,-70%) scale(.85)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
 #treeCount{text-align:center;font-size:10px;letter-spacing:.3em;color:#c9a98a;margin-top:14px;
   text-transform:uppercase}
 #bigGift{cursor:pointer}
@@ -190,9 +197,8 @@ section{position:relative;z-index:2;padding:64px 26px}
 
 /* proposal */
 #proposal{min-height:96dvh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
-#proposal .q{font-family:'Vibes',cursive;font-size:clamp(34px,10vw,44px);color:#fff5e6;text-align:center;line-height:1.15}
-#proposal .nm{font-family:'Vibes',cursive;font-size:clamp(48px,15vw,68px);color:#fff5e6;text-align:center;
-  line-height:1;margin-top:2px}
+#proposal .q2{font-family:'Aref',serif;font-weight:700;direction:rtl;font-size:clamp(46px,15vw,64px);
+  color:#fff5e6;text-align:center;line-height:1.6;text-shadow:0 6px 30px rgba(0,0,0,.35)}
 #btnRow{position:relative;height:190px;margin-top:26px}
 .ask{border-radius:999px;font-family:'Cairo',sans-serif;font-weight:600;font-size:16px;border:0;
   display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 34px;height:52px;
@@ -321,8 +327,7 @@ footer .d{margin-top:14px;font-size:10px;letter-spacing:.4em;color:#c9a98a}
 
     <section id="proposal">
       <p class="eyebrow">one question</p>
-      <div class="q">Will you marry me,</div>
-      <div class="nm">Maioshaty?</div>
+      <div class="q2">وتتجوزيني؟</div>
       <div id="btnRow">
         <button class="ask" id="yesBtn" type="button">Yes</button>
         <button class="ask" id="noBtn" type="button">No</button>
@@ -355,7 +360,7 @@ var PHOTOS = [
   ['../photos/g2-NGFOURM4.jpg','you &amp; me'],
   ['../photos/g3-GLTDVNSO.jpg','always'],
   ['../photos/g4-JCL3RA7E.jpg','that night'],
-  ['../photos/g5-SHAXGW4N4.jpg','your hand'],
+  ['../photos/g5-SHAXJG77.jpg','your hand'],
   ['../photos/g6-A457PUVQ.jpg','you'],
   ['../photos/g7-O67E4O2G.jpg','me'],
   ['../photos/g8-HN5GW4N4.jpg','that day'],
@@ -695,7 +700,7 @@ function giftBox(g,opened){
   var w=34,h=26;
   var lid=g.lid;
   return '<g class="gift'+(opened?' open':'')+'" data-i="'+g.i+'" transform="translate('+g.x+','+g.y+') rotate('+g.r+')" role="button" tabindex="0" aria-label="gift">'+
-    '<circle r="30" fill="transparent"/>'+
+    '<rect x="-34" y="-60" width="68" height="62" fill="#ffffff" fill-opacity="0.001" pointer-events="all"/>'+
     '<g class="lid" transform="translate(0,0)">'+
       '<rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="11" rx="2.5" fill="'+g.c+'"/>'+
       '<rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="11" rx="2.5" fill="#fff" opacity=".14"/>'+
@@ -754,7 +759,17 @@ function buildTree(){
   $('treeSvg').innerHTML=s;
   var gifts=[].slice.call($('treeSvg').querySelectorAll('.gift'));
   gifts.forEach(function(el){
-    el.addEventListener('click',function(){ openGift(el); });
+    var last=0;
+    var go=function(e){
+      var now=Date.now();
+      if(now-last<450) return;
+      last=now;
+      if(e&&e.cancelable) e.preventDefault();
+      openGift(el);
+    };
+    el.addEventListener('click',go);
+    el.addEventListener('touchend',go,{passive:false});
+    el.addEventListener('pointerup',go);
     el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift(el);} });
   });
   var bg=$('bigGift');
@@ -774,6 +789,18 @@ function openGift(el){
   if(opened[i]) return;
   opened[i]=true;
   el.classList.add('open');
+  /* a line right where she tapped, so the tap visibly does something */
+  try{
+    var r=el.getBoundingClientRect();
+    var tag=document.createElement('div');
+    tag.className='gtag';
+    tag.textContent=GIFTS[i].line;
+    tag.style.left=Math.min(Math.max(r.left+r.width/2,90),window.innerWidth-90)+'px';
+    tag.style.top=Math.max(r.top-8,70)+'px';
+    document.body.appendChild(tag);
+    setTimeout(function(){ tag.classList.add('out'); },1400);
+    setTimeout(function(){ tag.remove(); },2200);
+  }catch(e){}
   var line=document.createElement('div');
   line.className='gl';
   line.textContent=GIFTS[i].line;
@@ -865,8 +892,13 @@ function initProposal(){
   no.addEventListener('click',function(e){ e.preventDefault(); dodge(); });
   yes.addEventListener('click',function(){ yesNow(); });
 }
+var yesDone=false;
 function yesNow(){
+  if(yesDone) return;
+  yesDone=true;
   var f=$('finale');
+  var noBtn=document.getElementById('noBtn');
+  if(noBtn){ noBtn.style.transition='opacity .4s'; noBtn.style.opacity='0'; noBtn.style.pointerEvents='none'; }
   var lines=$('finLines');
   lines.innerHTML='';
   GIFTS.forEach(function(g,i){
@@ -877,13 +909,15 @@ function yesNow(){
   });
   f.classList.add('on');
   /* floating hearts */
-  for(var i=0;i<10;i++){
-    var h=document.createElement('div');
-    h.className='heart'; h.textContent='♥';
-    h.style.left=(8+Math.random()*84)+'%'; h.style.bottom='-20px';
-    h.style.animationDelay=(Math.random()*3)+'s';
-    h.style.fontSize=(13+Math.random()*13)+'px';
-    f.appendChild(h);
+  if(!f.querySelector('.heart')){
+    for(var i=0;i<10;i++){
+      var h=document.createElement('div');
+      h.className='heart'; h.textContent='♥';
+      h.style.left=(8+Math.random()*84)+'%'; h.style.bottom='-20px';
+      h.style.animationDelay=(Math.random()*3)+'s';
+      h.style.fontSize=(13+Math.random()*13)+'px';
+      f.appendChild(h);
+    }
   }
   if(audio){ audio.volume=0.75; }
 }
