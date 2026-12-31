@@ -153,7 +153,7 @@ section{position:relative;z-index:2;padding:64px 26px}
 .gl{font-family:'Aref',serif;direction:rtl;text-align:center;font-size:24px;color:#ffe4bd;
   opacity:0;transform:translateY(10px) scale(.96);transition:opacity .6s, transform .6s;line-height:1.6}
 .gl.on{opacity:1;transform:none}
-.gtag{position:fixed;z-index:50;transform:translate(-50%,-100%);pointer-events:none;
+.gtag{position:absolute;z-index:50;transform:translate(-50%,-100%);pointer-events:none;
   font-family:'Aref',serif;direction:rtl;font-size:22px;color:#3a2418;background:rgba(255,246,230,.97);
   border:1px solid rgba(201,162,77,.75);border-radius:14px;padding:7px 16px;
   box-shadow:0 10px 26px rgba(0,0,0,.35);animation:gtin .4s cubic-bezier(.2,1.3,.4,1) both;
@@ -796,7 +796,7 @@ function openGift(el){
     tag.className='gtag';
     tag.textContent=GIFTS[i].line;
     tag.style.left=Math.min(Math.max(r.left+r.width/2,90),window.innerWidth-90)+'px';
-    tag.style.top=Math.max(r.top-8,70)+'px';
+    tag.style.top=(r.top+window.scrollY-8)+'px';
     document.body.appendChild(tag);
     setTimeout(function(){ tag.classList.add('out'); },1400);
     setTimeout(function(){ tag.remove(); },2200);
