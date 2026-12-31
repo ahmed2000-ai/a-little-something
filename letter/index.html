@@ -680,7 +680,7 @@ function buildGallery(){
   var order=[0,1,2,3,4,5,6,7,8];
   order.forEach(function(k,i){
     var rot=[-2.5,2,-1.5,2.6,-2,1.6,-2.4,1.8,-1.4][i];
-    h+='<div class="polaroid" style="--r:'+rot+'deg"><img src="'+PHOTOS[k][0]+'" alt="'+(i+1)+'" loading="lazy">'+
+    h+='<div class="polaroid" style="--r:'+rot+'deg"><img src="'+PHOTOS[k][0]+'" alt="'+(i+1)+'">'+
        '<div class="cap">'+PHOTOS[k][1]+'</div></div>';
     hd+='<i'+(i===0?' class="on"':'')+'></i>';
   });
@@ -909,6 +909,7 @@ function initProposal(){
     else { e.preventDefault(); moveYes(); }
   });
 }
+var yesDone=false;
 function yesNow(){
   if(yesDone) return;
   yesDone=true;
